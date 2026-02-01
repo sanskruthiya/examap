@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本の受験・試験会場マップ（2026年1月〜2026年2月）</title>
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.0.0/dist/maplibre-gl.css">
+    <link rel="stylesheet" href="app/style.css">
+</head>
+<body>
+    <div id="loading-screen">
+        <div class="loading-content">
+            <h2>データを読み込み中...</h2>
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <p class="progress-text" id="progress-text">0%</p>
+        </div>
+    </div>
+    
+    <div id="map"></div>
+    
+    <div id="geolocation-hint" class="geolocation-hint">
+        現在地を取得
+    </div>
+    
+    <div class="controls collapsed" id="controls">
+        <div class="control-panel">
+            <div class="header-row">
+                <h3>試験会場フィルタ</h3>
+                <button class="collapse-button" id="collapse-button" aria-label="メニューを開閉">
+                    <span class="collapse-icon">+</span>
+                </button>
+            </div>
+            
+            <div class="filter-group">
+                <label for="date-filter">日付:</label>
+                <select id="date-filter">
+                    <option value="all">すべて</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="radius-slider">
+                    範囲表示: <span id="radius-value">500</span>m
+                </label>
+                <input type="range" id="radius-slider" min="0" max="2000" step="100" value="500">
+                <div class="radius-labels">
+                    <span>0m</span>
+                    <span>2km</span>
+                </div>
+            </div>
+            
+            <div class="stats">
+                <p>表示中: <span id="visible-count">0</span> 件</p>
+            </div>
+        </div>
+        
+        <div class="legend">
+            <h4>学校種別</h4>
+            <label class="legend-item">
+                <input type="checkbox" class="school-type-checkbox" value="中学校" checked>
+                <span class="legend-marker" style="background-color: #3498db;"></span>
+                <span>中学校</span>
+            </label>
+            <label class="legend-item">
+                <input type="checkbox" class="school-type-checkbox" value="高等学校" checked>
+                <span class="legend-marker" style="background-color: #2ecc71;"></span>
+                <span>高等学校</span>
+            </label>
+            <label class="legend-item">
+                <input type="checkbox" class="school-type-checkbox" value="大学" checked>
+                <span class="legend-marker" style="background-color: #e74c3c;"></span>
+                <span>大学</span>
+            </label>
+            <label class="legend-item">
+                <input type="checkbox" class="school-type-checkbox" value="その他" checked>
+                <span class="legend-marker" style="background-color: #95a5a6;"></span>
+                <span>その他</span>
+            </label>
+        </div>
+    </div>
+    
+    <script src="https://unpkg.com/maplibre-gl@4.0.0/dist/maplibre-gl.js"></script>
+    <script src="https://unpkg.com/@turf/turf@7.0.0/turf.min.js"></script>
+    <script src="https://unpkg.com/flatgeobuf@3.28.0/dist/flatgeobuf-geojson.min.js"></script>
+    <script src="app/app.js"></script>
+</body>
+</html>

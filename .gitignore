@@ -1,0 +1,75 @@
+# Reference
+reference/
+script/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.uv/
+
+# Environment variables
+.env.local
+.env.*.local
+*.env
+
+# API Keys and secrets
+secrets.py
+config.local.py
+*_api_key.txt
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Output files (optional - uncomment if you don't want to track these)
+# *.csv
+# *.geojson
+# *.json
+# merged_exam_data*.csv
+# merged_exam_data*.geojson
+
+# Logs
+*.log
